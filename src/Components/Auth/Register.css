@@ -1,0 +1,15 @@
+.auth-container {
+  background: rgba(0, 0, 0, 0.3); /* optional semi-transparent overlay */
+}
+
+.register-card {
+  width: 400px; /* reduced width */
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.95); /* slightly transparent white */
+}
+
+@media (max-width: 500px) {
+  .register-card {
+    width: 90%; /* responsive for small screens */
+  }
+}
