@@ -6,9 +6,9 @@ import NavBar from './Components/Elements/NavBar';
 import Register from "./Components/Auth/Register";
 import Login from "./Components/Auth/Login";
 import Dashboard from "./Components/Pages/Dashboard"
-
+import SendBox from "./Components/Pages/SendBox";
 function App() {
-    const token = useSelector((state) => state.auth);
+    const token = useSelector((state) => state.auth.token);
     return (
         <>
             {!token &&
@@ -23,7 +23,14 @@ function App() {
                         {token? <Redirect to="/dashboard"/>: <Login/>}
                     </Route>
                     <Route path="/register" component={Register} />
-                    <Route path="/dashboard" component={Dashboard} />
+
+                    <Route path="/dashboard" exact>
+                        {token? <Dashboard/>: <Redirect to="/login"/>}
+                    </Route>
+                    <Route path="/send-email" exact>
+                        {token? <SendBox/>: <Redirect to="/login"/>}
+                    </Route>
+                    
                 </Switch>
             </Router>
         </>
