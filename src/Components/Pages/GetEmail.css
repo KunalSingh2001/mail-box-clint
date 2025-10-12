@@ -1,0 +1,45 @@
+.sidebar {
+      background-color: #fff;
+      height: 100vh;
+      border-right: 1px solid #dee2e6;
+    }
+    .sidebar .btn-compose {
+      background-color: #5f01d1;
+      color: #fff;
+      width: 100%;
+      font-weight: 500;
+    }
+    .search-bar {
+      background-color: #6200ea;
+      color: #fff;
+      padding: 12px 20px;
+    }
+    .search-bar input {
+      border-radius: 25px;
+      border: none;
+      padding: 8px 15px;
+      width: 100%;
+    }
+    .email-list {
+      background-color: #fff;
+      border-radius: 8px;
+    }
+    .email-item {
+      border-bottom: 1px solid #f1f1f1;
+      padding: 10px 15px;
+      cursor: pointer;
+    }
+    .email-item:hover {
+      background-color: #f8f9fa;
+    }
+    .email-item .sender {
+      font-weight: 600;
+    }
+    .email-item .subject {
+      font-weight: 500;
+      color: #333;
+    }
+    .email-item .time {
+      color: #888;
+      font-size: 0.9rem;
+    }

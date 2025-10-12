@@ -8,7 +8,8 @@ function NavBar() {
                 Welcome to Expense Tracker!!!
             </div>
             <Link to="dashboard"> Dashboard</Link>
-            <Link to="send-email"> Send email</Link>
+            
+            <Link to="get-all-email">Emails</Link>
         </Container>
     </Navbar>
  );
