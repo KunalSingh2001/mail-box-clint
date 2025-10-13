@@ -16,7 +16,10 @@ function GetEmail() {
                     Authorization: `Bearer ${token}`,
                 },
             });
-            console.log("res.data.mail.rows", res.data.mail.rows)
+            const navigationEntries = performance.getEntriesByType("navigation");
+            if (navigationEntries.length > 0 && navigationEntries[0].type === "reload") {
+                await MarkasReadAll();
+            }
             setEmails(res.data.mail.rows)
         }
         fetchEmails();
@@ -31,10 +34,26 @@ function GetEmail() {
         setSelectedEmail(item)
         setEmails(prev =>
             prev.map(mail =>
-            mail.id === item.id ? { ...mail, read: 1 } : mail
+                mail.id === item.id ? { ...mail, is_read: "1" } : mail
             )
         );
-  setSelectedEmail({ ...item, read: 1 });
+        console.log("emails", emails);
+        setSelectedEmail({ ...item, read: 1 });
+    }
+
+    async function MarkasReadAll(item) {
+        console.log('enter');
+        await axios.get(`http://localhost:5000/api/mail/mark-as-read-all`, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+        setSelectedEmail(item)
+        setEmails(prev =>
+            prev.map(mail =>
+                ({ ...mail, is_read: "1" })
+            )
+        );
     }
 
 
@@ -44,7 +63,7 @@ function GetEmail() {
                 <div className="col-md-2 sidebar p-3">
                     <Link to="send-email" className="btn btn-compose mb-3"> Compose</Link>
                     <ul className="list-unstyled">
-                        <li className="mb-2 fw-semibold text-primary">Inbox ({emails.length}+)</li>
+                        <li className="mb-2 fw-semibold text-primary">Inbox ({emails.filter(email => email.read === 0).length}+)</li>
                         <li className="mb-2">Unread</li>
                         <li className="mb-2">Starred</li>
                         <li className="mb-2">Drafts</li>
@@ -67,13 +86,11 @@ function GetEmail() {
                         <div className="email-list">
                             {emails.map((item, index) => (
                                 <div
-                                    className={`email-item d-flex justify-content-between align-items-center p-2 border-bottom ${item.is_read === "0" ? "unread" : ""
-                                        }`}
+                                    className={`email-item d-flex justify-content-between align-items-center p-2 border-bottom ${item.is_read === "0" ? "unread" : ""}`}
                                     key={index}
-                                    onClick={() => MarkasRead(item)}
                                     style={{ cursor: "pointer" }}
                                 >
-                                    <div className="d-flex align-items-center">
+                                    <div className="d-flex align-items-center" onClick={() => MarkasRead(item)}>
                                         {/* Blue dot for unread mails */}
                                         {item.is_read === "0" && (
                                             <span
@@ -91,7 +108,21 @@ function GetEmail() {
                                         <span className="sender fw-bold">{item.from}</span>&nbsp;—&nbsp;
                                         <span className="subject text-muted">{item.Subject}</span>
                                     </div>
-                                    <span className="time text-secondary small">{item.created_at}</span>
+
+                                    <div className="d-flex align-items-center">
+                                        <span className="time text-secondary small me-2">{item.created_at}</span>
+                                        <span
+                                            className="text-danger"
+                                            style={{ cursor: "pointer" }}
+                                            // onClick={async (e) => {
+                                            //     e.stopPropagation(); 
+                                            //     await deleteMail(item);
+                                            // }}
+                                            title="Delete Mail"
+                                        >
+                                            <i className="bi bi-trash-fill"></i>
+                                        </span>
+                                    </div>
                                 </div>
                             ))}
                         </div>
