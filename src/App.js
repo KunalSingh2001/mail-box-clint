@@ -34,7 +34,6 @@ function App() {
                     <Route path="/get-all-email" exact>
                         {token? <GetEmail/>: <Redirect to="/login"/>}
                     </Route>
-                    
                 </Switch>
             </Router>
         </>
